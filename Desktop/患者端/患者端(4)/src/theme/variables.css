@@ -1,0 +1,224 @@
+﻿/* For information on how to create your own theme, please see:
+http://ionicframework.com/docs/theming/ */
+
+/* 品牌色彩系统 */
+:root {
+  /* 主品牌色 */
+  --ion-color-primary: #2979FF;
+  --ion-color-primary-rgb: 41, 121, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #256ae0;
+  --ion-color-primary-tint: #3e86ff;
+
+  /* 辅色浅蓝 */
+  --ion-color-secondary: #DBEAFF;
+  --ion-color-secondary-rgb: 219, 234, 255;
+  --ion-color-secondary-contrast: #333333;
+  --ion-color-secondary-contrast-rgb: 51, 51, 51;
+  --ion-color-secondary-shade: #c1cee2;
+  --ion-color-secondary-tint: #dfecff;
+
+  /* 文字主色 */
+  --ion-color-dark: #333333;
+  --ion-color-dark-rgb: 51, 51, 51;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #2d2d2d;
+  --ion-color-dark-tint: #474747;
+
+  /* 次级文字色 */
+  --ion-color-medium: #556C8A;
+  --ion-color-medium-rgb: 85, 108, 138;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #4b5f7a;
+  --ion-color-medium-tint: #667b96;
+
+  /* 提示框背景色 */
+  --ion-color-light: #CFE7FF;
+  --ion-color-light-rgb: 207, 231, 255;
+  --ion-color-light-contrast: #556C8A;
+  --ion-color-light-contrast-rgb: 85, 108, 138;
+  --ion-color-light-shade: #b6cbe2;
+  --ion-color-light-tint: #d4e9ff;
+
+  /* 成功色 */
+  --ion-color-success: #10dc60;
+  --ion-color-success-rgb: 16, 220, 96;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ec254;
+  --ion-color-success-tint: #28e070;
+
+  /* 警告色 */
+  --ion-color-warning: #ffce00;
+  --ion-color-warning-rgb: 255, 206, 0;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #e0b500;
+  --ion-color-warning-tint: #ffd31a;
+
+  /* 危险色 */
+  --ion-color-danger: #f04141;
+  --ion-color-danger-rgb: 245, 61, 61;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d33939;
+  --ion-color-danger-tint: #f25454;
+
+  /* 自定义渐变背景变量 */
+  --gradient-start: #DBEAFF;
+  --gradient-end: #FFFFFF;
+  
+  /* 自定义阴影 */
+  --card-shadow: 0 4px 12px rgba(41, 121, 255, 0.1);
+  --button-shadow: 0 2px 8px rgba(41, 121, 255, 0.2);
+  
+  /* 圆角 */
+  --border-radius-small: 8px;
+  --border-radius-medium: 12px;
+  --border-radius-large: 16px;
+}
+
+/* 全局样式优化 */
+ion-app {
+  background: linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  min-height: 100vh;
+}
+
+/* 工具栏样式 */
+ion-toolbar {
+  --background: transparent;
+  --color: var(--ion-color-dark);
+  --border-width: 0;
+}
+
+/* 卡片样式 */
+ion-card {
+  --background: rgba(255, 255, 255, 0.9);
+  --color: var(--ion-color-dark);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 按钮样式 */
+ion-button {
+  --border-radius: var(--border-radius-medium);
+  --box-shadow: var(--button-shadow);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  /* 触摸优化 */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(41, 121, 255, 0.2);
+}
+
+ion-button:hover {
+  transform: translateY(-1px);
+  --box-shadow: 0 4px 16px rgba(41, 121, 255, 0.3);
+}
+
+ion-button:active {
+  transform: translateY(0);
+  --box-shadow: var(--button-shadow);
+}
+
+/* 全局安全区域适配 */
+:root {
+  /* 安全区域变量 */
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+}
+
+/* 移动端全局优化 */
+* {
+  /* 禁用文本选择（移动端优化） */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  /* 优化滚动性能 */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 允许文本选择的元素 */
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 触摸优化 */
+a, button, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(41, 121, 255, 0.1);
+}
+
+/* 内容区域安全区域适配 */
+ion-content {
+  --padding-top: var(--safe-area-inset-top);
+  --padding-bottom: calc(var(--safe-area-inset-bottom) + 56px); /* 底部导航栏高度 */
+  --padding-start: var(--safe-area-inset-left);
+  --padding-end: var(--safe-area-inset-right);
+}
+
+/* 底部导航栏安全区域适配 */
+ion-tab-bar {
+  padding-bottom: var(--safe-area-inset-bottom);
+  /* 确保在Android上正确显示 */
+  height: calc(56px + var(--safe-area-inset-bottom));
+}
+
+/* 工具栏安全区域适配 */
+ion-toolbar {
+  padding-top: var(--safe-area-inset-top);
+  min-height: calc(56px + var(--safe-area-inset-top));
+}
+
+/* 移动端字体优化 */
+@media (max-width: 768px) {
+  html {
+    /* 防止iOS Safari自动调整字体大小 */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  
+  body {
+    /* 优化移动端渲染 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* 禁用移动端双击缩放 */
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* 输入框移动端优化 */
+ion-input,
+ion-textarea {
+  /* 禁用iOS自动大写 */
+  -webkit-autocapitalize: none;
+  autocapitalize: none;
+  /* 禁用自动纠正 */
+  -webkit-autocorrect: off;
+  autocorrect: off;
+}
+
+/* 卡片触摸反馈 */
+ion-card {
+  /* 触摸反馈 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(41, 121, 255, 0.15);
+}
+
+/* 列表项触摸优化 */
+ion-item {
+  --ripple-color: rgba(41, 121, 255, 0.2);
+  touch-action: manipulation;
+}

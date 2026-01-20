@@ -1,0 +1,12 @@
+JarIndex-Version: 1.0
+
+ant-junit.jar
+org
+org/apache
+org/apache/tools
+org/apache/tools/ant
+org/apache/tools/ant/taskdefs
+org/apache/tools/ant/taskdefs/optional
+org/apache/tools/ant/taskdefs/optional/junit
+org/apache/tools/ant/taskdefs/optional/junit/xsl
+
